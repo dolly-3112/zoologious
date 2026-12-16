@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOOLOGIUS - Home</title>
+    <style>
+
+      root{
+        --primary: deep rgb(6, 64, 6);
+        --secondary: forest rgb(118, 156, 118);
+        --accent: light green;
+        --background: off white;
+        --text: #263238;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Open Sans',sans-serif;
+        background-color: var(--background);
+        color: var(--primary);
+      }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            color: #174d35;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #66756c;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 30px;
+            background: var(--accent);
+            color: white;
+            border: 2px solid #1d6b46;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: #1d6b46;
+            transform: translateY(-2px);
+        }
+
+        .btn-light {
+            background: white;
+            color: var(--accent);
+            border-color: white;
+        }
+
+        .btn-light:hover {
+            background: transparent;
+            color: var(--secondary);
+        }
+
+      /* NAVBAR*/
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--background);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .navbar {
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            background:
+                linear-gradient(rgba(8,48,30,0.68), rgba(8,48,30,0.68)),
+                url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=80")
+                center/cover;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            padding-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 7vw, 78px);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #b5d96b;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #eef8ee;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /*  ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            height: 450px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .about-content h3 {
+            font-size: 28px;
+            color: #174d35;
+            margin-bottom: 15px;
+        }
+
+        .about-content p {
+            margin-bottom: 18px;
+            color: #5c6961;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .mini-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .mini-card h4 {
+            color: #1d6b46;
+            margin-bottom: 8px;
+        }
+
+        /*  CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 22px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .card-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #174d35;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #68756d;
+            font-size: 14px;
+        }
+
+        /* RESEARCH */
+
+        #research {
+            background: #edf5ee;
+        }
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .research-card {
+            background: white;
+            border-radius: 15px;
+            padding: 28px;
+            border-left: 5px solid #73a942;
+            transition: 0.3s;
+        }
+
+        .research-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .research-card h3 {
+            color: #174d35;
+            margin-bottom: 10px;
+        }
+
+        /*TEAM */
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .team-card img {
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 20px;
+        }
+
+        .team-info h3 {
+            color: #174d35;
+        }
+
+        .team-info p {
+            color: #73a942;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /*EVENTS*/
+
+        .events {
+            background: #edf5ee;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+        }
+
+        .event-date {
+            display: inline-block;
+            background: #1d6b46;
+            color: white;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .event-card h3 {
+            color: #174d35;
+            margin-bottom: 10px;
+        }
+
+        /*  JOIN */
+
+        .join-box {
+            background:
+                linear-gradient(rgba(15,83,49,0.9), rgba(15,83,49,0.9)),
+                url("https://images.unsplash.com/photo-1535930749574-1399327ce78f?auto=format&fit=crop&w=1600&q=80")
+                center/cover;
+            color: white;
+            padding: 70px 30px;
+            border-radius: 25px;
+            text-align: center;
+        }
+
+        .join-box h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .join-box p {
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+
+        /*  GALLARY */
+
+        .filter-buttons {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 20px;
+            margin: 5px;
+            cursor: pointer;
+            background: #e2ece4;
+            color: #174d35;
+            font-weight: bold;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #1d6b46;
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 15px;
+            height: 260px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* CONTACT */
+
+        #contact {
+            background: #edf5ee;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            background: #174d35;
+            color: white;
+            padding: 35px;
+            border-radius: 20px;
+        }
+
+        .contact-info h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin: 15px 0;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5ddd7;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .form-group textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        footer p,
+        footer li {
+            color: #c7d4cc;
+            font-size: 14px;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer li {
+            margin: 8px 0;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 20px;
+            color: #b9c8be;
+            font-size: 13px;
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            max-width: 550px;
+            width: 100%;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /*  ANIMATION */
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.7s;
+        }
+
+        .fade-up.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /*  RESPONSIVE */
+
+        @media (max-width: 1000px) {
+
+            .cards,
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .research-grid,
+            .event-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+                display: none;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .about-grid,
+            .contact-grid,
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            section {
+                padding: 60px 0;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .cards,
+            .team-grid,
+            .research-grid,
+            .event-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .about-image img {
+                height: 300px;
+            }
+
+            .gallery-item {
+                height: 230px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="#home" class="logo">
+            Zoo<span>logious</span>
+        </a>
+
+        <div class="menu-btn" id="menuBtn">☰</div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#animal-care">Animal Care</a></li>
+            <li><a href="#biodiversity">Biodiversity</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </div>
+</header>
+
+
+<!--  HOME -->
+
+<section class="hero" id="home">
+
+    <div class="container">
+
+        <div class="hero-content fade-up">
+
+            <h1>
+                Welcome to <span>Zoologious</span>
+            </h1>
+
+            <p>
+                Connecting science, wildlife and communities
+                for a better future for animals, biodiversity
+                and our environment.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#about" class="btn">
+                    Explore Zoologious
+                </a>
+
+                <a href="#join" class="btn btn-light">
+                    Join Us
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!--  ABOUT -->
+
+<section id="about">
+
+    <div class="container">
+
+        <div class="section-title fade-up">
+            <h2>About Zoologious</h2>
+            <p>
+                Promoting animal welfare, zoological research,
+                biodiversity conservation and environmental awareness.
+            </p>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-image fade-up">
+
+                <img
+                    src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=900&q=80"
+                    alt="Wildlife">
+
+            </div>
+
+            <div class="about-content fade-up">
+
+                <h3>Who We Are</h3>
+
+                <p>
+                    Zoologious is an organisation working towards
+                    animal care, zoological research, biodiversity
+                    conservation and environmental awareness.
+                </p>
+
+                <p>
+                    We aim to encourage scientific research,
+                    education, responsible animal care and
+                    conservation through collaboration and
+                    community participation.
+                </p>
+
+                <div class="mission-vision">
+
+                    <div class="mini-card">
+                        <h4>Our Mission</h4>
+                        <p>
+                            To promote scientific understanding,
+                            animal welfare, biodiversity conservation
+                            and environmental awareness.
+                        </p>
+                    </div>
+
+                    <div class="mini-card">
+                        <h4>Our Vision</h4>
+                        <p>
+                            A society where wildlife, biodiversity
+                            and ecosystems are understood, respected
+                            and protected.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- KEY ACTIVITIES -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Our Key Activities</h2>
+            <p>
+                Our major areas of work and engagement.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card fade-up">
+                <div class="card-icon">🐾</div>
+                <h3>Animal Care</h3>
+                <p>
+                    Promoting responsible animal welfare,
+                    care and awareness.
+                </p>
+            </div>
+
+            <div class="card fade-up">
+                <div class="card-icon">🔬</div>
+                <h3>Zoological Research</h3>
+                <p>
+                    Supporting research and scientific
+                    understanding of animals.
+                </p>
+            </div>
+
+            <div class="card fade-up">
+                <div class="card-icon">🌿</div>
+                <h3>Biodiversity</h3>
+                <p>
+                    Creating awareness about biodiversity
+                    and conservation.
+                </p>
+            </div>
+
+            <div class="card fade-up">
+                <div class="card-icon">🌎</div>
+                <h3>Environment</h3>
+                <p>
+                    Encouraging environmental awareness
+                    and ecosystem protection.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!--RESEARCH -->
+
+<section id="research">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Research</h2>
+            <p>
+                Encouraging scientific research and knowledge
+                in zoology, wildlife and environmental sciences.
+            </p>
+        </div>
+
+        <div class="research-grid">
+
+            <div class="research-card fade-up">
+                <h3>🦋 Zoological Studies</h3>
+                <p>
+                    Studies related to animal biology,
+                    behaviour and diversity.
+                </p>
+            </div>
+
+            <div class="research-card fade-up">
+                <h3>🐅 Wildlife Research</h3>
+                <p>
+                    Research and awareness related to
+                    wildlife and their habitats.
+                </p>
+            </div>
+
+            <div class="research-card fade-up">
+                <h3>🌱 Ecological Research</h3>
+                <p>
+                    Understanding relationships between
+                    organisms and their environment.
+                </p>
+            </div>
+
+            <div class="research-card fade-up">
+                <h3>🔎 Biodiversity Studies</h3>
+                <p>
+                    Documentation and study of biological
+                    diversity.
+                </p>
+            </div>
+
+            <div class="research-card fade-up">
+                <h3>📚 Publications</h3>
+                <p>
+                    Research papers, reports and educational
+                    resources.
+                </p>
+            </div>
+
+            <div class="research-card fade-up">
+                <h3>🎓 Research Opportunities</h3>
+                <p>
+                    Opportunities for students, interns
+                    and young researchers.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ANIMAL CARE-->
+
+<section id="animal-care">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Animal Care</h2>
+            <p>
+                Promoting awareness and responsible approaches
+                towards animal welfare.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card fade-up">
+                <div class="card-icon">❤️</div>
+                <h3>Animal Welfare</h3>
+                <p>
+                    Supporting awareness and responsible
+                    animal care practices.
+                </p>
+            </div>
+
+            <div class="card fade-up">
+                <div class="card-icon">🚑</div>
+                <h3>Rescue Support</h3>
+                <p>
+                    Promoting awareness about animal rescue
+                    and rehabilitation.
+                </p>
+            </div>
+
+            <div class="card fade-up">
+                <div class="card-icon">📢</div>
+                <h3>Awareness</h3>
+                <p>
+                    Conducting educational programmes
+                    related to animal welfare.
+                </p>
+            </div>
+
+            <div class="card fade-up">
+                <div class="card-icon">🐕</div>
+                <h3>Responsible Care</h3>
+                <p>
+                    Encouraging responsible relationships
+                    between people and animals.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BIODIVERSITY -->
+
+<section id="biodiversity">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Environment & Biodiversity</h2>
+            <p>
+                Protecting knowledge, awareness and appreciation
+                of our natural world.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card fade-up">
+                <div class="card-icon">🌳</div>
+                <h3>Environmental Awareness</h3>
+                <p>
+                    Promoting environmental education and
+                    sustainable practices.
+                </p>
+            </div>
+
+            <div class="card fade-up">
+                <div class="card-icon">🦚</div>
+                <h3>Biodiversity Conservation</h3>
+                <p>
+                    Creating awareness about species,
+                    habitats and biodiversity.
+                </p>
+            </div>
+
+            <div class="card fade-up">
+                <div class="card-icon">🌍</div>
+                <h3>Ecosystem Awareness</h3>
+                <p>
+                    Helping communities understand the
+                    importance of ecosystems.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Team -->
+
+<section id="team">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Our Team</h2>
+            <p>
+                Meet the people contributing to Zoologious.
+            </p>
+        </div>
+
+        <div class="team-grid">
+
+            <div class="team-card fade-up">
+
+                <img
+                    src=""
+                    alt="Founder">
+
+                <div class="team-info">
+                    <h3>Ajay Kumar Thakur</h3>
+                    <p>Founder</p>
+                </div>
+
+            </div>
+
+            <div class="team-card fade-up">
+
+                <img
+                    src=""
+                    alt="Co-Founder">
+
+                <div class="team-info">
+                    <h3>Kumar Gaurav</h3>
+                    <p>Co-Founder</p>
+                </div>
+
+            </div>
+
+            <div class="team-card fade-up">
+
+                <img
+                    src=""
+                    alt="Research Head">
+
+                <div class="team-info">
+                    <h3>To Be Updated</h3>
+                    <p>Research Head</p>
+                </div>
+
+            </div>
+
+            <div class="team-card fade-up">
+
+                <img
+                    src=""
+                    alt="Legal Advisor">
+
+                <div class="team-info">
+                    <h3>To Be Updated</h3>
+                    <p>Legal Advisor</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!--  EVENTS -->
+
+<section class="events" id="events">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Events & Seminars</h2>
+            <p>
+                Workshops, seminars, awareness programmes
+                and research activities.
+            </p>
+        </div>
+
+        <div class="event-grid">
+
+            <div class="event-card fade-up">
+
+                <span class="event-date">
+                    Upcoming
+                </span>
+
+                <h3>Wildlife Awareness Seminar</h3>
+
+                <p>
+                    An educational programme focusing on
+                    wildlife conservation and biodiversity.
+                </p>
+
+            </div>
+
+            <div class="event-card fade-up">
+
+                <span class="event-date">
+                    Upcoming
+                </span>
+
+                <h3>Student Research Workshop</h3>
+
+                <p>
+                    A workshop for students interested in
+                    zoological and environmental research.
+                </p>
+
+            </div>
+
+            <div class="event-card fade-up">
+
+                <span class="event-date">
+                    Coming Soon
+                </span>
+
+                <h3>Environment Awareness Programme</h3>
+
+                <p>
+                    Community awareness programme focused
+                    on environmental protection.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- JOIN US -->
+
+<section id="join">
+
+    <div class="container">
+
+        <div class="join-box fade-up">
+
+            <h2>Join Zoologious</h2>
+
+            <p>
+                Are you interested in research, animal welfare,
+                biodiversity or environmental awareness?
+                Become part of our growing community.
+            </p>
+
+            <a href="#contact" class="btn btn-light">
+                Join Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GALLERY-->
+
+<section id="gallery">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Gallery</h2>
+            <p>
+                Explore wildlife, research, events and
+                environmental activities.
+            </p>
+        </div>
+
+        <div class="filter-buttons">
+
+            <button class="filter-btn active" data-filter="all">
+                All
+            </button>
+
+            <button class="filter-btn" data-filter="animals">
+                Animals
+            </button>
+
+            <button class="filter-btn" data-filter="research">
+                Research
+            </button>
+
+            <button class="filter-btn" data-filter="environment">
+                Environment
+            </button>
+
+            <button class="filter-btn" data-filter="events">
+                Events
+            </button>
+
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item animals">
+                <img 
+                    src="https://cdn.britannica.com/94/494-050-A674AD3A/Fallow-deer-dama-dama.jpg?w=300"
+                    alt="Animal">
+            </div>
+
+            <div class="gallery-item research">
+                <img
+                    src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80"
+                    alt="Research">
+            </div>
+
+            <div class="gallery-item environment">
+                <img
+                    src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"
+                    alt="Environment">
+            </div>
+
+            <div class="gallery-item animals">
+                <img
+                    src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=900&q=80"
+                    alt="Wildlife">
+            </div>
+
+            <div class="gallery-item events">
+                <img
+                    src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80"
+                    alt="Event">
+            </div>
+
+            <div class="gallery-item environment">
+                <img
+                    src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80"
+                    alt="Nature">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>
+                Get in touch with Zoologious for research,
+                collaboration, volunteering or general enquiries.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-info">
+
+                <h3>Zoologious</h3>
+
+                <p>
+                    📧 Email:
+                    your-email@example.com
+                </p>
+
+                <p>
+                    📞 Phone:
+                    +91 XXXXX XXXXX
+                </p>
+
+                <p>
+                    📍 Location:
+                    India
+                </p>
+
+                <p>
+                    📱 Social Media:
+                    <p>
+                     <a href = "https://www.instagram.com/zoologious?lqvp=OHhkbHAyOGw3Nmps">Instagram</a>
+                    </p>
+                    <p>
+                     <a href = "https://www.facebook.com/share/152mC7sY7ay/">Facebook </a>
+                     </p>
+                     <p>
+                     <a href = "https://www.linkedin.com/company/zoologious/">LinkedIn </a>
+                     </p>
+                </p>
+
+            </div>
+
+
+            <form class="contact-form" id="contactForm">
+
+                <div class="form-group">
+                    <label>Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required>
+                </div>
+
+                <div class="form-group">
+
+                    <label>Purpose</label>
+
+                    <select id="purpose">
+
+                        <option value="General Enquiry">
+                            General Enquiry
+                        </option>
+
+                        <option value="Research Internship">
+                            Research Internship
+                        </option>
+
+                        <option value="Volunteer">
+                            Volunteer
+                        </option>
+
+                        <option value="Collaboration">
+                            Collaboration
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Message</label>
+
+                    <textarea
+                        id="message"
+                        placeholder="Write your message..."
+                        required></textarea>
+
+                </div>
+
+                <button type="submit" class="btn">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>Zoologious</h3>
+
+                <p>
+                    Animal Care • Zoological Research •
+                    Biodiversity • Environment
+                </p>
+
+                <p style="margin-top:15px;">
+                    Working towards scientific understanding,
+                    animal welfare and biodiversity conservation.
+                </p>
+            </div>
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#events">Events</a></li>
+                </ul>
+
+            </div>
+
+            <div>
+
+                <h3>Get Involved</h3>
+
+                <ul>
+                    <li><a href="#join">Research Intern</a></li>
+                    <li><a href="#join">Volunteer</a></li>
+                    <li><a href="#join">Collaboration</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Zoologious. All Rights Reserved.
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- IMAGE MODAL -->
+
+<div class="modal" id="imageModal">
+
+    <div class="modal-content">
+
+        <span class="close-modal" id="closeModal">
+            &times;
+        </span>
+
+        <img id="modalImage" src="" alt="Gallery Image">
+
+    </div>
+</div>
+<script>
+
+    /* MOBILE MENU */
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", function () {
+
+        navLinks.classList.toggle("active");
+
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(function(link) {
+
+        link.addEventListener("click", function() {
+
+            navLinks.classList.remove("active");
+
+        });
+
+    });
+
+    /*  GALLERY FILTER */
+
+    const filterButtons =
+        document.querySelectorAll(".filter-btn");
+
+    const galleryItems =
+        document.querySelectorAll(".gallery-item");
+
+    filterButtons.forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            filterButtons.forEach(function(btn) {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            const filter =
+                button.getAttribute("data-filter");
+
+
+            galleryItems.forEach(function(item) {
+
+                if (
+                    filter === "all" ||
+                    item.classList.contains(filter)
+                ) {
+
+                    item.style.display = "block";
+
+                } else {
+
+                    item.style.display = "none";
+
+                }
+            });
+        });
+    });
+
+    /* GALLERY MODAL */
+
+    const imageModal =
+        document.getElementById("imageModal");
+
+    const modalImage =
+        document.getElementById("modalImage");
+
+    const closeModal =
+        document.getElementById("closeModal");
+
+    document.querySelectorAll(".gallery-item img")
+        .forEach(function(image) {
+
+            image.addEventListener("click", function() {
+
+                imageModal.style.display = "flex";
+
+                modalImage.src = image.src;
+
+            });
+        });
+
+    closeModal.addEventListener("click", function() {
+        imageModal.style.display = "none";
+
+    });
+
+    imageModal.addEventListener("click", function(event) {
+
+        if (event.target === imageModal) {
+
+            imageModal.style.display = "none";
+        }
+
+    });
+
+    /* CONTACT FORM */
+
+    const contactForm =
+        document.getElementById("contactForm");
+
+    contactForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("name").value;
+
+        const purpose =
+            document.getElementById("purpose").value;
+
+
+        alert(
+            "Thank you, " +
+            name +
+            "! Your " +
+            purpose +
+            " enquiry has been received."
+        );
+
+        contactForm.reset();
+
+    });
+
+    /* SCROLL ANIMATION*/
+
+    const animatedElements =
+        document.querySelectorAll(".fade-up");
+    function revealElements() {
+        animatedElements.forEach(function(element) {
+            const position =
+                element.getBoundingClientRect().top;
+            const screenHeight =
+                window.innerHeight;
+            if (position < screenHeight - 80) {
+                element.classList.add("show");
+            }
+        });
+    }
+    window.addEventListener("scroll", revealElements);
+    window.addEventListener("load", revealElements);
+</script>
+</body>
+</html>
